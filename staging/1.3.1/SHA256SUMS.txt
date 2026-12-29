@@ -1,2 +1,2 @@
 637b5fbfbe192674006fc332881064d732b6b01310984689517de5c5560b546b  DavNotePulse-1.3.1-staging.jar
-ebeeb248020290a3dbb1e7e0acb75d8f4f943e59167ebfcd76ccc4f2c3428e5e  DavNotePulse-1.3.1-staging-source.zip
+1f3519403a3a47b6fcd2df02c6a6d6ccc21a10ed2dab45359ce2f2cc177ddd27  DavNotePulse-1.3.1-staging-source.zip
