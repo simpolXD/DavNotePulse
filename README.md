@@ -1,5 +1,47 @@
 # DavNotePulse
 
+## v1.3.1 staging preview
+
+DavNotePulse now includes a farm compatibility path for Oraxen-protected note blocks. When an ordinary note block receives or loses redstone power, it notifies Minecraft's native neighbor-update queue. This allows quasi-connected pistons to check their own power, even when no observer faces the note block. Facing observers retain native two-game-tick scheduling. No note-block state is written; custom Oraxen note blocks are excluded.
+
+[Staging JAR and source ZIP](https://github.com/simpolXD/DavNotePulse/tree/staging-1.3.1/staging/1.3.1) · [Changelog](CHANGELOG.md)
+
+| Component | Supported by v1.3.1 staging |
+| --- | --- |
+| Server | Minecraft Java Edition, **Paper 26.3 build 261 or 262** |
+| JVM | **Java 25** |
+| Oraxen | **1.221.0 required** |
+| Client | No client-side installation |
+
+### Install the staging preview
+
+1. Back up a test server and stop it gracefully.
+2. Remove any previous DavNotePulse, NoteObserver, or DavNoteRedstone JAR. Install `DavNotePulse-1.3.1-staging.jar`.
+3. Keep Oraxen installed. In `config/paper-global.yml`, set `block-updates.disable-noteblock-updates: true`.
+4. In `plugins/DavNotePulse/config.yml`, set:
+
+   ```yaml
+   enabled: true
+   staging-enabled: true
+   redstone-input: true
+   manual-click: true
+   ```
+
+5. Restart. Run `/davnotepulse` and confirm it reports `Active (staging)`. Look at an ordinary note block and run `/davnotepulse check` for block classification, nearby observers/pistons, chunk availability and real input.
+
+### Staging verification
+
+- Local farm test on build 261 (v1.3.0) and AstrionCraft farm test on build 262 (v1.3.1) were confirmed working by Simpol.
+- Both Paper builds compiled successfully with Java 25; 226 input-tracker and 12 version-gate assertions passed on each. Relevant native redstone and configuration class bytes matched between the builds.
+- Repeated farm layouts, chunk-boundary and protection behavior, and all custom-block interactions require broader regression checks. This is not full vanilla note tuning or a stable release.
+- **JAR SHA-256:** `637b5fbfbe192674006fc332881064d732b6b01310984689517de5c5560b546b`
+
+To roll back, stop the test server and restore your original JAR and configuration from backup. The staging bridge never changes note block data.
+
+## Stable v1.2.0 guide
+
+The existing release remains available below. These instructions apply specifically to v1.2.0, which has different requirements and behavior from the staging preview.
+
 Make a vanilla Minecraft note block the input to a redstone circuit: **right-click the note block with both hands empty** and an observer facing it sends a short pulse. The note plays at its existing pitch. It also pulses when an initially unpowered note block receives redstone power. No mark command, client mod, or per-block setup is needed.
 
 [Download v1.2.0](https://github.com/simpolXD/DavNotePulse/releases/tag/v1.2.0) · [Changelog](CHANGELOG.md) · By [simpolXD](https://github.com/simpolXD)
